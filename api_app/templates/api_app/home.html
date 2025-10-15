@@ -1,0 +1,11 @@
+{% extends 'api_app/base.html' %}
+
+{% block title %}Inicio - Salud Vital{% endblock %}
+
+{% block content %}
+    <h1>Bienvenido a Salud Vital Ltda.</h1>
+    <p>Somos una clínica dedicada a la digitalización de la administración de pacientes, médicos y atenciones médicas para ofrecerte el mejor servicio.</p>
+    <p>Utiliza la barra de navegación para explorar nuestros servicios y conocer más sobre nosotros.</p>
+    <br>
+    <a href="{% url 'servicios' %}" class="btn">Ver Nuestros Servicios</a>
+{% endblock %}

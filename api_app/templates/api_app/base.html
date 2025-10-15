@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Salud Vital{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'api_app/css/styles.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">LOGO</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Inicio</a></li>
+            <li><a href="{% url 'quienes_somos' %}" class="{% if 'quienes-somos' in request.path %}active{% endif %}">Quiénes Somos</a></li>
+            <li><a href="{% url 'servicios' %}" class="{% if 'servicios' in request.path %}active{% endif %}">Servicios</a></li>
+            <li><a href="{% url 'contacto' %}" class="{% if 'contacto' in request.path %}active{% endif %}">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Moises Bascur - ap172 n4 - 2025</p>
+    </footer>
+
+    <script src="{% static 'api_app/js/scripts.js' %}"></script>
+</body>
+</html>
